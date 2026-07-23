@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Guitar Teacher AI - Learn Guitar with AI</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h2>Initializing Guitar Teacher</h2>
+            <p>Detecting camera and loading AI models...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">🎸</span>
+                <span class="logo-text">Guitar<span class="logo-accent">Teacher</span></span>
+            </div>
+            
+            <div class="header-controls">
+                <!-- Camera Selector -->
+                <div class="camera-selector">
+                    <select id="cameraSelect" class="camera-select">
+                        <option value="">Loading cameras...</option>
+                    </select>
+                </div>
+                
+                <!-- Mode Selector -->
+                <div class="mode-selector">
+                    <button class="mode-btn active" data-mode="free_play" id="freePlayBtn">
+                        <span class="mode-icon">🎵</span>
+                        <span class="mode-text">Free Play</span>
+                    </button>
+                    <button class="mode-btn" data-mode="chord_trainer" id="chordTrainerBtn">
+                        <span class="mode-icon">🎯</span>
+                        <span class="mode-text">Chord Trainer</span>
+                    </button>
+                </div>
+                
+                <!-- Overlay Toggle -->
+                <button class="overlay-toggle" id="overlayToggle" title="Toggle Chord Overlay">
+                    <span class="toggle-icon">📍</span>
+                    <span class="toggle-text">Overlay</span>
+                </button>
+                
+                <!-- Debug Toggle -->
+                <button class="overlay-toggle" id="debugToggle" title="Toggle Debug Mode (Show Detection Boxes)">
+                    <span class="toggle-icon">🔍</span>
+                    <span class="toggle-text">Debug</span>
+                </button>
+                
+                <!-- Raw Feed Toggle -->
+                <button class="overlay-toggle" id="rawFeedToggle" title="Toggle Raw Camera Feed (No Processing)">
+                    <span class="toggle-icon">📷</span>
+                    <span class="toggle-text">Raw</span>
+                </button>
+                
+                <!-- Calibration Button -->
+                <button class="overlay-toggle" id="calibrateBtn" title="Calibrate String Positions" onclick="startCalibration()">
+                    <span class="toggle-icon">🎯</span>
+                    <span class="toggle-text">Calibrate</span>
+                </button>
+            </div>
+            
+            <div class="status-indicator">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">Initializing...</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Video Panel -->
+            <div class="video-panel">
+                <div class="video-container">
+                    <div class="video-wrapper">
+                        <img id="videoFeed" src="/video_feed" alt="Camera Feed">
+                        <div class="video-overlay">
+                            <div class="overlay-card fps-display" id="fpsDisplay">-- FPS</div>
+                            <div class="overlay-card detection-status" id="detectionStatus">
+                                <span class="status-icon">⏳</span>
+                                <span>Detecting guitar...</span>
+                            </div>
+                        </div>
+                        <div class="video-placeholder" id="videoPlaceholder">
+                            <div class="placeholder-content">
+                                <div class="placeholder-icon">📹</div>
+                                <h3>Camera Not Available</h3>
+                                <p>Please allow camera access or select a different camera</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Free Play Mode -->
+                <div id="freePlayMode" class="mode-content active">
+                    <!-- Audio Detection Card -->
+                    <div class="card audio-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Audio Detection</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="audio-display">
+                                <div id="audioNote" class="audio-note">--</div>
+                                <div id="audioFreq" class="audio-freq">Listening...</div>
+                                <div class="audio-visualizer">
+                                    <div class="visualizer-bar" style="--delay: 0ms"></div>
+                                    <div class="visualizer-bar" style="--delay: 100ms"></div>
+                                    <div class="visualizer-bar" style="--delay: 200ms"></div>
+                                    <div class="visualizer-bar" style="--delay: 300ms"></div>
+                                    <div class="visualizer-bar" style="--delay: 400ms"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detected Notes Card -->
+                    <div class="card notes-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Playing Now</h3>
+                            <span class="card-badge" id="notesCount">0</span>
+                        </div>
+                        <div class="card-body">
+                            <div id="notesList" class="notes-list">
+                                <div class="empty-state">
+                                    <div class="empty-icon">🎸</div>
+                                    <div class="empty-text">
+                                        Start playing your guitar<br>
+                                        Notes will appear here
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Card -->
+                    <div class="card stats-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Detection Stats</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="stats-grid">
+                                <div class="stat-box">
+                                    <div class="stat-icon">🎯</div>
+                                    <div class="stat-value" id="neckStatus">--</div>
+                                    <div class="stat-label">Neck</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-icon">🎚️</div>
+                                    <div class="stat-value" id="fretsCount">0</div>
+                                    <div class="stat-label">Frets</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chord Trainer Mode -->
+                <div id="chordTrainerMode" class="mode-content">
+                    <!-- Chord Trainer Card -->
+                    <div class="card chord-trainer-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Learn Chords</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="chord-selector" id="chordSelector">
+                                <!-- Chord buttons will be inserted here -->
+                            </div>
+                            
+                            <div class="chord-display">
+                                <div class="chord-name" id="currentChordName">E Minor</div>
+                                <div class="chord-subtitle" id="chordSubtitle">Place your fingers on the overlay</div>
+                                
+                                <div class="chord-progress">
+                                    <div class="progress-ring" id="progressRing">
+                                        <svg class="progress-svg" viewBox="0 0 100 100">
+                                            <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
+                                            <circle class="progress-bar" id="progressBar" cx="50" cy="50" r="45"></circle>
+                                        </svg>
+                                        <div class="progress-inner">
+                                            <div class="progress-percent" id="progressPercent">0%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="finger-checklist" id="fingerChecklist">
+                                    <!-- Finger checklist will be inserted here -->
+                                </div>
+                                
+                                <div id="perfectBadge" class="perfect-badge" style="display: none;">
+                                    <span class="badge-icon">🎉</span>
+                                    <span class="badge-text">Perfect! Try the next chord</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Card -->
+                    <div class="card stats-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Detection Stats</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="stats-grid">
+                                <div class="stat-box">
+                                    <div class="stat-icon">🎯</div>
+                                    <div class="stat-value" id="neckStatus2">--</div>
+                                    <div class="stat-label">Neck</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-icon">🎚️</div>
+                                    <div class="stat-value" id="fretsCount2">0</div>
+                                    <div class="stat-label">Frets</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
