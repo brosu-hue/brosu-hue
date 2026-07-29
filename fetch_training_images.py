@@ -26,14 +26,14 @@ import time
 import requests
 
 DEFAULT_QUERIES = [
-    "guitar fretboard",
-    "electric guitar neck",
-    "guitar neck closeup",
-    "guitar frets",
-    "24 fret guitar",
-    "extended range guitar neck",
-    "superstrat guitar",
-    "guitar neck inlay",
+    "24 fret electric guitar",
+    "electric guitar neck closeup",
+    "electric guitar fretboard",
+    "electric guitar frets",
+    "superstrat guitar neck",
+    "extended range electric guitar",
+    "shred guitar neck",
+    "ibanez rg guitar neck",
 ]
 
 USER_AGENT = "GuitarTeacherAI-DatasetBuilder/1.0 (https://github.com/winfieldhunter/guitar-AI)"

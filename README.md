@@ -94,6 +94,14 @@ PEXELS_API_KEY=... PIXABAY_API_KEY=... python fetch_training_images.py \
 
 Images land in `raw_data/images/` (gitignored) with a `manifest.csv` recording each image's license and author so re-running only fetches new ones.
 
+Then review what got fetched with `label_review.py` — a local web tool for sorting out acoustics and tagging fret count before handing images to a labeling tool:
+
+```bash
+python label_review.py --images-dir raw_data/images
+```
+
+Open http://localhost:5050. For each photo: keep it as electric and type the fret count you see (defaults to 24), or reject it (acoustic / not usable). Kept photos move into `raw_data/curated/<fret_count>_fret/` — so the fret count is already baked into the folder structure when you import into Roboflow/CVAT/LabelImg — and everything gets logged to `raw_data/images/labels.csv`. Shortcuts: Enter = keep electric, A = reject acoustic, X = reject unusable, S = skip for now, U = undo last.
+
 ## Stuff I'd like to add someday
 
 - Different tunings
