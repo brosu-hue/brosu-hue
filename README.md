@@ -76,6 +76,24 @@ static/             # CSS, JS
 trained_models/     # YOLO weights (download separately)
 ```
 
+## Adding more training images
+
+`fetch_training_images.py` pulls freely licensed guitar/fretboard photos to expand the YOLO training set, filtered to a minimum resolution:
+
+```bash
+python fetch_training_images.py --min-size 900 --limit 60
+```
+
+Wikimedia Commons works out of the box (no key). For more volume, grab free API keys from [Pexels](https://www.pexels.com/api/) and [Pixabay](https://pixabay.com/api/docs/) and run:
+
+```bash
+PEXELS_API_KEY=... PIXABAY_API_KEY=... python fetch_training_images.py \
+  --sources wikimedia pexels pixabay \
+  --query "24 fret guitar" "extended range guitar neck" "guitar fretboard"
+```
+
+Images land in `raw_data/images/` (gitignored) with a `manifest.csv` recording each image's license and author so re-running only fetches new ones.
+
 ## Stuff I'd like to add someday
 
 - Different tunings
