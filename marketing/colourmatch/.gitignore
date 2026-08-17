@@ -1,0 +1,4 @@
+# The repo root ignores *.png / *.jpg because it collects YOLO training imagery.
+# Everything in here is a brand asset or a rendered deliverable, so re-include it.
+!*.png
+!*.jpg

@@ -1,0 +1,317 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Colour Match Coatings — Workshop Staples</title>
+<style>
+@font-face{font-family:'Barlow';font-weight:400;src:url(__F_B400__) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:500;src:url(__F_B500__) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:600;src:url(__F_B600__) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:700;src:url(__F_B700__) format('woff2')}
+@font-face{font-family:'BarlowC';font-weight:600;src:url(__F_C600__) format('woff2')}
+@font-face{font-family:'BarlowC';font-weight:700;src:url(__F_C700__) format('woff2')}
+@font-face{font-family:'BarlowC';font-weight:800;src:url(__F_C800__) format('woff2')}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1080px;background:#05060A}
+
+#ad{
+  position:relative;width:1080px;height:1080px;overflow:hidden;
+  font-family:'Barlow',sans-serif;color:#EAF1FB;
+  background:
+    radial-gradient(880px 620px at 82% 6%, rgba(124,58,237,.30), transparent 62%),
+    radial-gradient(900px 700px at 10% 34%, rgba(30,110,220,.30), transparent 60%),
+    radial-gradient(1100px 800px at 50% 116%, rgba(58,140,255,.16), transparent 62%),
+    linear-gradient(168deg,#0A0D16 0%,#070910 42%,#05070C 100%);
+}
+
+/* fine diagonal carbon weave + a top sheen, kept very low contrast */
+#ad::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 5px);
+  opacity:.55;
+}
+/* vignette */
+#ad::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(1250px 900px at 50% 42%, transparent 46%, rgba(0,0,0,.62) 100%);
+}
+
+.pad{position:absolute;left:54px;right:54px}
+
+/* ── header ─────────────────────────────────────────────── */
+.hdr{top:38px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.hdr img{height:116px;width:auto;display:block;filter:drop-shadow(0 8px 26px rgba(60,130,255,.42))}
+.loc{
+  display:flex;align-items:center;gap:9px;
+  font-family:'BarlowC';font-weight:700;font-size:16.5px;letter-spacing:.20em;
+  text-transform:uppercase;color:#9DBBE4;
+  border:1.5px solid rgba(120,170,255,.30);border-radius:999px;
+  padding:9px 18px 8px;background:rgba(20,40,80,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+}
+.loc i{width:7px;height:7px;border-radius:50%;background:#38D07A;box-shadow:0 0 10px #38D07A;display:block}
+
+/* ── hero ───────────────────────────────────────────────── */
+.hero{top:162px;height:300px;z-index:4}
+.eyebrow{
+  display:inline-block;font-family:'BarlowC';font-weight:800;font-size:18px;
+  letter-spacing:.30em;text-transform:uppercase;color:#0A0F1C;
+  background:linear-gradient(96deg,#5FC3FF,#8B7CFF 55%,#C77DFF);
+  padding:8px 15px 6px;border-radius:5px;
+  box-shadow:0 6px 22px rgba(90,140,255,.42);
+}
+h1{
+  font-family:'BarlowC';font-weight:800;font-size:100px;line-height:.855;
+  letter-spacing:-.012em;text-transform:uppercase;margin:16px 0 0;
+  background:linear-gradient(178deg,#FFFFFF 6%,#DCE9FB 42%,#9FC0EE 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 5px 20px rgba(0,0,0,.72));
+}
+h1 span{
+  display:block;
+  background:linear-gradient(96deg,#4FB4FF 0%,#7E8CFF 46%,#C471FF 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(110,120,255,.60));
+}
+.sub{
+  margin-top:15px;max-width:585px;font-size:21.5px;line-height:1.34;
+  font-weight:500;color:#A9C0DE;
+}
+.sub b{color:#EAF2FF;font-weight:700}
+
+/* hero tin, background knocked out at render time */
+.tinwrap{position:absolute;right:-10px;top:-46px;width:344px;height:344px;z-index:3}
+.tinglow{
+  position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);
+  width:322px;height:322px;border-radius:50%;
+  background:radial-gradient(circle, rgba(96,150,255,.50) 0%, rgba(150,90,255,.26) 42%, transparent 68%);
+  filter:blur(12px);
+}
+#tin{position:absolute;left:0;top:0;width:344px;height:344px;object-fit:contain;
+  filter:drop-shadow(0 26px 34px rgba(0,0,0,.68)) drop-shadow(0 0 20px rgba(90,150,255,.34))}
+.tinbadge{
+  position:absolute;right:10px;bottom:6px;z-index:6;
+  font-family:'BarlowC';font-weight:800;font-size:13.5px;letter-spacing:.17em;
+  text-transform:uppercase;color:#CFE2FF;
+  background:rgba(10,18,36,.86);border:1.5px solid rgba(120,170,255,.36);
+  border-radius:999px;padding:6px 13px 5px;backdrop-filter:blur(2px);
+}
+
+/* ── product grid ───────────────────────────────────────── */
+.grid{
+  top:487px;display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;z-index:5;
+}
+.card{
+  position:relative;border-radius:15px;overflow:hidden;
+  background:linear-gradient(163deg, rgba(26,38,64,.90), rgba(12,18,34,.92));
+  border:1.5px solid rgba(122,166,232,.22);
+  box-shadow:0 16px 34px rgba(0,0,0,.46), inset 0 1px 0 rgba(255,255,255,.07);
+  padding:0 0 13px;
+}
+/* accent hairline across the top of each card */
+.card .accent{height:5px;width:100%;display:block}
+
+.swatch{
+  position:relative;height:70px;width:100%;overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.10);
+  background:#0B111F;
+}
+.swatch img{width:100%;height:100%;object-fit:cover;display:block}
+.swatch .gloss{
+  position:absolute;inset:0;
+  background:linear-gradient(104deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.05) 26%, transparent 44%, rgba(0,0,0,.26) 100%);
+}
+.code{
+  position:absolute;left:11px;bottom:9px;
+  font-family:'BarlowC';font-weight:800;font-size:16px;letter-spacing:.10em;
+  color:#EAF2FF;background:rgba(6,11,22,.84);
+  border:1px solid rgba(150,190,255,.34);border-radius:5px;padding:3px 8px 2px;
+}
+.cat{
+  position:absolute;right:11px;bottom:9px;
+  font-family:'BarlowC';font-weight:700;font-size:12.5px;letter-spacing:.15em;
+  text-transform:uppercase;color:#0A1020;background:rgba(224,236,255,.90);
+  border-radius:4px;padding:3px 7px 2px;
+}
+.body{padding:12px 15px 0}
+.pname{
+  font-family:'BarlowC';font-weight:700;font-size:26px;line-height:1.03;
+  color:#FFFFFF;text-transform:uppercase;letter-spacing:.004em;
+  min-height:30px;
+}
+.priceline{display:flex;align-items:baseline;gap:8px;margin-top:9px}
+.price{
+  font-family:'BarlowC';font-weight:800;font-size:38px;line-height:1;
+  background:linear-gradient(96deg,#67C4FF,#A98BFF);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.psize{font-family:'BarlowC';font-weight:700;font-size:17px;letter-spacing:.11em;color:#8FA9CC;text-transform:uppercase}
+.alt{margin-top:5px;font-size:15.5px;font-weight:600;color:#7B93B4}
+.alt b{color:#B9CEE8;font-weight:700}
+
+/* ── footer ─────────────────────────────────────────────── */
+.foot{
+  position:absolute;bottom:0;left:0;right:0;height:140px;z-index:6;
+  background:linear-gradient(180deg, rgba(5,7,12,0) 0%, rgba(6,9,17,.94) 40%, #070A12 100%);
+  display:flex;align-items:flex-end;
+}
+.footinner{
+  width:100%;padding:0 54px 26px;display:flex;align-items:flex-end;justify-content:space-between;gap:22px;
+}
+.cta{
+  font-family:'BarlowC';font-weight:800;font-size:26px;letter-spacing:.014em;
+  text-transform:uppercase;color:#080C16;
+  background:linear-gradient(96deg,#5FC3FF,#8B7CFF 52%,#C77DFF);
+  padding:12px 22px 9px;border-radius:9px;
+  box-shadow:0 12px 30px rgba(96,140,255,.40);
+  white-space:nowrap;
+}
+.contact{text-align:right;line-height:1.38}
+.contact .l1{font-family:'BarlowC';font-weight:700;font-size:24px;letter-spacing:.05em;color:#E4EEFC;text-transform:uppercase}
+.contact .l2{font-size:15.5px;font-weight:600;color:#9BB3D2;margin-top:1px}
+.contact .l3{font-size:12.5px;font-weight:500;color:#63799A;margin-top:4px}
+</style>
+
+<div id="ad">
+
+  <div class="pad hdr">
+    <img src="__LOGO__" alt="Colour Match Coatings">
+    <div class="loc"><i></i>Epping Industria · Cape Town</div>
+  </div>
+
+  <div class="pad hero">
+    <div class="eyebrow">Trade counter favourites</div>
+    <h1>Workshop<span>Staples</span></h1>
+    <div class="sub"><b>Clear, hardener, primer and three core toners</b><br>— the six lines our body shops re-order every month.</div>
+
+    <div class="tinwrap">
+      <div class="tinglow"></div>
+      <img id="tin" src="__TIN__" alt="DIYE Professional tin">
+      <div class="tinbadge">DIYE Professional</div>
+    </div>
+  </div>
+
+  <div class="pad grid" id="grid"></div>
+
+  <div class="foot">
+    <div class="footinner">
+      <div class="cta">Order online · open a trade account</div>
+      <div class="contact">
+        <div class="l1">084 810 2107</div>
+        <div class="l2">18 Losack Avenue, Unit 3, Epping Industria, Cape Town</div>
+        <div class="l3">Prices exclude 15% VAT · Trade account pricing · E&amp;OE</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── The six workshop staples. Every code, name, size and price below is taken
+//    verbatim from the live catalogue (server/public/index.html PRODUCTS_CATALOGUE).
+const PRODUCTS = [
+  { code:'A509', name:'Clearcoat',        cat:'Clear',    accent:'#5FC3FF',
+    size:'1LT', price:'99.75',  alt:'5LT R456.00',
+    tile:'linear-gradient(112deg,#0E1C33 0%,#2E5C93 26%,#CFE6FF 47%,#4E85C6 62%,#101F38 100%)' },
+
+  { code:'A510', name:'Fast Hardener',    cat:'Activator',accent:'#A98BFF',
+    size:'1LT', price:'138.00', alt:'2.5LT R335.00',
+    tile:'linear-gradient(112deg,#1A1430 0%,#4A3C86 28%,#E4DAFF 48%,#6A55B8 64%,#181228 100%)' },
+
+  { code:'A009', name:'2K HS Primer',     cat:'4:1',      accent:'#9FB4CE',
+    size:'1LT', price:'105.00', alt:'4LT R400.00',
+    tile:'linear-gradient(112deg,#2B3340 0%,#5C6675 30%,#AFB9C7 50%,#6B7583 68%,#2A323E 100%)' },
+
+  { code:'C100', name:'Pure White',       cat:'1K Base',  accent:'#F2F6FC',
+    size:'1LT', price:'175.00', alt:'4LT R650.00',
+    tile:'linear-gradient(112deg,#C6D2E2 0%,#EDF3FA 24%,#FFFFFF 47%,#DCE5F0 66%,#B8C6D8 100%)' },
+
+  { code:'C102', name:'Extra Black',      cat:'1K Base',  accent:'#6E7E94',
+    size:'4LT', price:'620.00', alt:null,
+    tile:'linear-gradient(112deg,#05070B 0%,#161C26 26%,#3A4453 47%,#12171F 66%,#04060A 100%)' },
+
+  { code:'C131', name:'Fine Silver',      cat:'1K Silver',accent:'#C8D6E8',
+    size:'1LT', price:'550.00', alt:null,
+    tile:'linear-gradient(112deg,#6E7A8B 0%,#A9B6C6 22%,#E8EEF6 46%,#95A3B5 64%,#5F6B7B 100%)' },
+];
+
+document.getElementById('grid').innerHTML = PRODUCTS.map(p => `
+  <div class="card">
+    <span class="accent" style="background:linear-gradient(90deg,${p.accent},rgba(255,255,255,0))"></span>
+    <div class="swatch">
+      ${p.swatch ? `<img src="${p.swatch}" alt="">`
+                 : `<div style="width:100%;height:100%;background:${p.tile}"></div>`}
+      <div class="gloss"></div>
+      <span class="code">${p.code}</span>
+      <span class="cat">${p.cat}</span>
+    </div>
+    <div class="body">
+      <div class="pname">${p.name}</div>
+      <div class="priceline">
+        <span class="price">R${p.price}</span>
+        <span class="psize">/ ${p.size}</span>
+      </div>
+      <div class="alt">${p.alt ? `also <b>${p.alt}</b>` : `single size`}</div>
+    </div>
+  </div>`).join('');
+
+// ── Knock the white studio background out of the real tin photograph.
+//    Flood-fills inward from the border over near-white pixels only, so the
+//    white QC-PASSED label on the tin face is preserved (a plain global
+//    threshold would punch a hole straight through it). The resulting mask is
+//    feathered by one pass so the tin edge does not alias against the dark art.
+window.__tinReady = new Promise(resolve => {
+  const img = document.getElementById('tin');
+  const run = () => {
+    const w = img.naturalWidth, h = img.naturalHeight;
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0);
+    const im = ctx.getImageData(0, 0, w, h), d = im.data;
+
+    const NEAR = 238;                       // >= this on every channel reads as studio white
+    const bg = new Uint8Array(w * h);
+    const stack = [];
+    const push = (x, y) => { if (x >= 0 && y >= 0 && x < w && y < h) stack.push(y * w + x); };
+    for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+    for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+
+    while (stack.length) {
+      const i = stack.pop();
+      if (bg[i]) continue;
+      const o = i * 4;
+      if (d[o] < NEAR || d[o + 1] < NEAR || d[o + 2] < NEAR) continue;
+      bg[i] = 1;
+      const x = i % w, y = (i / w) | 0;
+      push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1);
+    }
+
+    // Feather: a background pixel touching the subject keeps partial alpha, and
+    // a subject pixel touching background is pulled down slightly.
+    const alpha = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) alpha[i] = bg[i] ? 0 : 255;
+    const soft = new Float32Array(w * h);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = y * w + x;
+        let s = 0, n = 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const nx = x + dx, ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+          s += alpha[ny * w + nx]; n++;
+        }
+        soft[i] = s / n;
+      }
+    }
+    for (let i = 0; i < w * h; i++) d[i * 4 + 3] = Math.round(bg[i] ? soft[i] * 0.6 : soft[i]);
+
+    ctx.putImageData(im, 0, 0);
+    img.src = cv.toDataURL('image/png');
+    img.onload = () => resolve(true);
+  };
+  if (img.complete && img.naturalWidth) run(); else img.onload = run;
+});
+</script>
