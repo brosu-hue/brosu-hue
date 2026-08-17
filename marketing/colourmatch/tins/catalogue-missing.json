@@ -1,0 +1,470 @@
+[
+ {
+  "code": "C100",
+  "name": "Pure White",
+  "cat": "1K Basecoats",
+  "label": "Pure White"
+ },
+ {
+  "code": "C101",
+  "name": "Diamond White (Transparent White)",
+  "cat": "1K Basecoats",
+  "label": "Diamond White"
+ },
+ {
+  "code": "C102",
+  "name": "Extra Black",
+  "cat": "1K Basecoats",
+  "label": "Extra Black"
+ },
+ {
+  "code": "C103",
+  "name": "Blueish Extra Black",
+  "cat": "1K Basecoats",
+  "label": "Blueish Extra Black"
+ },
+ {
+  "code": "C104B",
+  "name": "Super Blue Black",
+  "cat": "1K Basecoats",
+  "label": "Super Blue Black"
+ },
+ {
+  "code": "C106",
+  "name": "Purple Red",
+  "cat": "1K Basecoats",
+  "label": "Purple Red"
+ },
+ {
+  "code": "C109A",
+  "name": "Chestnut Red (Maroon) - Brighter & Cleaner than C109",
+  "cat": "1K Basecoats",
+  "label": "Chestnut Red"
+ },
+ {
+  "code": "C118",
+  "name": "Blueish Green",
+  "cat": "1K Basecoats",
+  "label": "Blueish Green"
+ },
+ {
+  "code": "C119",
+  "name": "Throughly Blue",
+  "cat": "1K Basecoats",
+  "label": "Throughly Blue"
+ },
+ {
+  "code": "C121",
+  "name": "Sea Blue (Greenish Blue)",
+  "cat": "1K Basecoats",
+  "label": "Sea Blue"
+ },
+ {
+  "code": "C122",
+  "name": "Purple Blue",
+  "cat": "1K Basecoats",
+  "label": "Purple Blue"
+ },
+ {
+  "code": "C122P",
+  "name": "Purple Blue",
+  "cat": "1K Basecoats",
+  "label": "Purple Blue"
+ },
+ {
+  "code": "C123",
+  "name": "Purple (Violet)",
+  "cat": "1K Basecoats",
+  "label": "Purple"
+ },
+ {
+  "code": "C180",
+  "name": "Highly Bright Red",
+  "cat": "1K Basecoats",
+  "label": "Highly Bright Red"
+ },
+ {
+  "code": "C181",
+  "name": "Red",
+  "cat": "1K Basecoats",
+  "label": "Red"
+ },
+ {
+  "code": "C184",
+  "name": "Iron Red",
+  "cat": "1K Basecoats",
+  "label": "Iron Red"
+ },
+ {
+  "code": "C129",
+  "name": "Extra Fine White Silver",
+  "cat": "1K Silver Toners",
+  "label": "Extra Fine White Silver"
+ },
+ {
+  "code": "C130",
+  "name": "Extra Fine Silver",
+  "cat": "1K Silver Toners",
+  "label": "Extra Fine Silver"
+ },
+ {
+  "code": "C133",
+  "name": "Fine Bright Silver",
+  "cat": "1K Silver Toners",
+  "label": "Fine Bright Silver"
+ },
+ {
+  "code": "C134",
+  "name": "Medium Silver",
+  "cat": "1K Silver Toners",
+  "label": "Medium Silver"
+ },
+ {
+  "code": "C136",
+  "name": "Medium Bright Silver",
+  "cat": "1K Silver Toners",
+  "label": "Medium Bright Silver"
+ },
+ {
+  "code": "C138",
+  "name": "Bright White Silver",
+  "cat": "1K Silver Toners",
+  "label": "Bright White Silver"
+ },
+ {
+  "code": "C140",
+  "name": "Extra Coarse Silver",
+  "cat": "1K Silver Toners",
+  "label": "Extra Coarse Silver"
+ },
+ {
+  "code": "L97A",
+  "name": "Diamond Silver",
+  "cat": "1K Silver Toners",
+  "label": "Diamond Silver"
+ },
+ {
+  "code": "C141",
+  "name": "White Pearl",
+  "cat": "1K Pearl Toners",
+  "label": "White Pearl"
+ },
+ {
+  "code": "C145",
+  "name": "Interference Red Pearl",
+  "cat": "1K Pearl Toners",
+  "label": "Interference Red Pearl"
+ },
+ {
+  "code": "C146",
+  "name": "Red Pearl",
+  "cat": "1K Pearl Toners",
+  "label": "Red Pearl"
+ },
+ {
+  "code": "C149",
+  "name": "Golden Yellow Pearl",
+  "cat": "1K Pearl Toners",
+  "label": "Golden Yellow Pearl"
+ },
+ {
+  "code": "C151",
+  "name": "Green Pearl",
+  "cat": "1K Pearl Toners",
+  "label": "Green Pearl"
+ },
+ {
+  "code": "C152",
+  "name": "Blue Pearl",
+  "cat": "1K Pearl Toners",
+  "label": "Blue Pearl"
+ },
+ {
+  "code": "C156",
+  "name": "Pure Copper Pearl",
+  "cat": "1K Pearl Toners",
+  "label": "Pure Copper Pearl"
+ },
+ {
+  "code": "C157",
+  "name": "Fine Green Pearl",
+  "cat": "1K Pearl Toners",
+  "label": "Fine Green Pearl"
+ },
+ {
+  "code": "C165",
+  "name": "Super White Pearl",
+  "cat": "1K Pearl Toners",
+  "label": "Super White Pearl"
+ },
+ {
+  "code": "C144",
+  "name": "Crystal White Pearl",
+  "cat": "Xirallics",
+  "label": "Crystal White Pearl"
+ },
+ {
+  "code": "C163",
+  "name": "Crystal Red Pearl",
+  "cat": "Xirallics",
+  "label": "Crystal Red Pearl"
+ },
+ {
+  "code": "B200F",
+  "name": "White",
+  "cat": "2K Toners",
+  "label": "White"
+ },
+ {
+  "code": "B201",
+  "name": "Extra Black",
+  "cat": "2K Toners",
+  "label": "Extra Black"
+ },
+ {
+  "code": "B202",
+  "name": "Blend Black",
+  "cat": "2K Toners",
+  "label": "Blend Black"
+ },
+ {
+  "code": "B203",
+  "name": "Bright Red",
+  "cat": "2K Toners",
+  "label": "Bright Red"
+ },
+ {
+  "code": "B205",
+  "name": "Purple Red",
+  "cat": "2K Toners",
+  "label": "Purple Red"
+ },
+ {
+  "code": "B206",
+  "name": "Rose Red",
+  "cat": "2K Toners",
+  "label": "Rose Red"
+ },
+ {
+  "code": "B208",
+  "name": "Orange Red",
+  "cat": "2K Toners",
+  "label": "Orange Red"
+ },
+ {
+  "code": "B210",
+  "name": "Bright Yellow",
+  "cat": "2K Toners",
+  "label": "Bright Yellow"
+ },
+ {
+  "code": "B211",
+  "name": "Medium Yellow",
+  "cat": "2K Toners",
+  "label": "Medium Yellow"
+ },
+ {
+  "code": "B212",
+  "name": "Mud Yellow",
+  "cat": "2K Toners",
+  "label": "Mud Yellow"
+ },
+ {
+  "code": "B213",
+  "name": "Blueish Green",
+  "cat": "2K Toners",
+  "label": "Blueish Green"
+ },
+ {
+  "code": "B214",
+  "name": "Yellowish Green",
+  "cat": "2K Toners",
+  "label": "Yellowish Green"
+ },
+ {
+  "code": "B215",
+  "name": "Throughly Blue",
+  "cat": "2K Toners",
+  "label": "Throughly Blue"
+ },
+ {
+  "code": "B216",
+  "name": "Standard Blue",
+  "cat": "2K Toners",
+  "label": "Standard Blue"
+ },
+ {
+  "code": "B218",
+  "name": "Purple (Violet)",
+  "cat": "2K Toners",
+  "label": "Purple"
+ },
+ {
+  "code": "B219",
+  "name": "Deep Purple Red",
+  "cat": "2K Toners",
+  "label": "Deep Purple Red"
+ },
+ {
+  "code": "A211",
+  "name": "HS Hardener",
+  "cat": "Hardener & Clear Coat",
+  "label": "HS Hardener"
+ },
+ {
+  "code": "A510",
+  "name": "Fast Hardener",
+  "cat": "Hardener & Clear Coat",
+  "label": "Fast Hardener"
+ },
+ {
+  "code": "A580",
+  "name": "Express Drying Hardener",
+  "cat": "Hardener & Clear Coat",
+  "label": "Express Drying Hardener"
+ },
+ {
+  "code": "A580S",
+  "name": "Express Drying Hardener",
+  "cat": "Hardener & Clear Coat",
+  "label": "Express Drying Hardener"
+ },
+ {
+  "code": "A014",
+  "name": "Matt Clear Coat",
+  "cat": "Hardener & Clear Coat",
+  "label": "Matt Clear Coat"
+ },
+ {
+  "code": "A120",
+  "name": "Crystal Clear Coat",
+  "cat": "Hardener & Clear Coat",
+  "label": "Crystal Clear Coat"
+ },
+ {
+  "code": "A307",
+  "name": "Mirror-Effect Clear Coat",
+  "cat": "Hardener & Clear Coat",
+  "label": "Mirror-Effect Clear Coat"
+ },
+ {
+  "code": "A509",
+  "name": "Clearcoat",
+  "cat": "Hardener & Clear Coat",
+  "label": "Clearcoat"
+ },
+ {
+  "code": "A696",
+  "name": "High Solid Crown Clear Coat",
+  "cat": "Hardener & Clear Coat",
+  "label": "High Solid Crown Clear Coat"
+ },
+ {
+  "code": "A4500",
+  "name": "High Solid Gold Clear Coat",
+  "cat": "Hardener & Clear Coat",
+  "label": "High Solid Gold Clear Coat"
+ },
+ {
+  "code": "A6500",
+  "name": "Express Drying Clear Coat",
+  "cat": "Hardener & Clear Coat",
+  "label": "Express Drying Clear Coat"
+ },
+ {
+  "code": "A6600",
+  "name": "Quick Drying Clear Coat",
+  "cat": "Hardener & Clear Coat",
+  "label": "Quick Drying Clear Coat"
+ },
+ {
+  "code": "A004",
+  "name": "Degreaser",
+  "cat": "Primers",
+  "label": "Degreaser"
+ },
+ {
+  "code": "A006",
+  "name": "Plastic Primer",
+  "cat": "Primers",
+  "label": "Plastic Primer"
+ },
+ {
+  "code": "A006S",
+  "name": "Plastic Primer",
+  "cat": "Primers",
+  "label": "Plastic Primer"
+ },
+ {
+  "code": "A007",
+  "name": "1K Filler Primer",
+  "cat": "Primers",
+  "label": "1K Filler Primer"
+ },
+ {
+  "code": "A008",
+  "name": "Epoxy Primer",
+  "cat": "Primers",
+  "label": "Epoxy Primer"
+ },
+ {
+  "code": "A008H",
+  "name": "Epoxy Primer Hardener",
+  "cat": "Primers",
+  "label": "Epoxy Primer Hardener"
+ },
+ {
+  "code": "A009",
+  "name": "2K HS Primer (4:1)",
+  "cat": "Primers",
+  "label": "2K HS Primer"
+ },
+ {
+  "code": "A009H",
+  "name": "2K Primer Hardener",
+  "cat": "Primers",
+  "label": "2K Primer Hardener"
+ },
+ {
+  "code": "A150",
+  "name": "1K Binder",
+  "cat": "Primers",
+  "label": "1K Binder"
+ },
+ {
+  "code": "A361",
+  "name": "Universal Thinners",
+  "cat": "Primers",
+  "label": "Universal Thinners"
+ },
+ {
+  "code": "A005",
+  "name": "Blending Thinners",
+  "cat": "Primers",
+  "label": "Blending Thinners"
+ },
+ {
+  "code": "A500",
+  "name": "1K Flip Control Additive",
+  "cat": "Primers",
+  "label": "1K Flip Control Additive"
+ },
+ {
+  "code": "A011",
+  "name": "Matt Black",
+  "cat": "NC",
+  "label": "Matt Black"
+ },
+ {
+  "code": "A012",
+  "name": "Satin Black",
+  "cat": "NC",
+  "label": "Satin Black"
+ },
+ {
+  "code": "A013",
+  "name": "Gloss Black",
+  "cat": "NC",
+  "label": "Gloss Black"
+ }
+]

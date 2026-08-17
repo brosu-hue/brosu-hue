@@ -23,9 +23,12 @@ const mime = f => ({ '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/
                      '.woff2': 'font/woff2' })[path.extname(f)];
 const dataUri = f => `data:${mime(f)};base64,${fs.readFileSync(A(f)).toString('base64')}`;
 
+// One relabelled tin per product (see ../tins/gen-tins.js), pre-knocked-out.
+const TIN_CODES = ['A509', 'A510', 'A009', 'C100', 'C102', 'C131'];
+
 const SUBS = {
   __LOGO__:   dataUri('logo.png'),
-  __TIN__:    dataUri('C131.jpg'),
+  ...Object.fromEntries(TIN_CODES.map(c => [`__TIN_${c}__`, dataUri(`${c}-tin.webp`)])),
   __F_B400__: dataUri('Barlow-400.woff2'),
   __F_B500__: dataUri('Barlow-500.woff2'),
   __F_B600__: dataUri('Barlow-600.woff2'),
@@ -54,7 +57,8 @@ fs.writeFileSync(OUT_HTML, html);
 
   await page.goto('file://' + OUT_HTML, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
-  await page.evaluate(() => window.__tinReady);          // wait for the tin knockout
+  await page.evaluate(() => Promise.all(
+    [...document.images].map(i => i.complete ? null : i.decode().catch(() => null))));
   await page.waitForTimeout(350);
 
   await page.locator('#ad').screenshot({ path: OUT_PNG });

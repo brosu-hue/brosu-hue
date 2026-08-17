@@ -80,27 +80,19 @@ h1 span{
 }
 .sub b{color:#EAF2FF;font-weight:700}
 
-/* hero tin, background knocked out at render time */
-.tinwrap{position:absolute;right:-10px;top:-46px;width:344px;height:344px;z-index:3}
-.tinglow{
-  position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);
-  width:322px;height:322px;border-radius:50%;
-  background:radial-gradient(circle, rgba(96,150,255,.50) 0%, rgba(150,90,255,.26) 42%, transparent 68%);
-  filter:blur(12px);
-}
-#tin{position:absolute;left:0;top:0;width:344px;height:344px;object-fit:contain;
-  filter:drop-shadow(0 26px 34px rgba(0,0,0,.68)) drop-shadow(0 0 20px rgba(90,150,255,.34))}
-.tinbadge{
-  position:absolute;right:10px;bottom:6px;z-index:6;
-  font-family:'BarlowC';font-weight:800;font-size:13.5px;letter-spacing:.17em;
+/* range chips under the headline */
+.ranges{margin-top:22px;display:flex;gap:11px}
+.rchip{
+  font-family:'BarlowC';font-weight:800;font-size:16px;letter-spacing:.17em;
   text-transform:uppercase;color:#CFE2FF;
-  background:rgba(10,18,36,.86);border:1.5px solid rgba(120,170,255,.36);
-  border-radius:999px;padding:6px 13px 5px;backdrop-filter:blur(2px);
+  background:rgba(14,26,50,.72);border:1.5px solid rgba(120,170,255,.34);
+  border-radius:999px;padding:8px 16px 6px;
 }
+.rchip.alt2{color:#9DB6D8;border-color:rgba(120,170,255,.20);background:rgba(12,20,38,.55)}
 
 /* ── product grid ───────────────────────────────────────── */
 .grid{
-  top:487px;display:grid;grid-template-columns:repeat(3,1fr);
+  top:530px;display:grid;grid-template-columns:repeat(3,1fr);
   gap:18px;z-index:5;
 }
 .card{
@@ -113,42 +105,47 @@ h1 span{
 /* accent hairline across the top of each card */
 .card .accent{height:5px;width:100%;display:block}
 
-.swatch{
-  position:relative;height:70px;width:100%;overflow:hidden;
-  border-bottom:1px solid rgba(255,255,255,.10);
-  background:#0B111F;
+/* card interior: the real tin on the left, the commercials on the right */
+.inner{display:flex;gap:11px;padding:13px 14px 0}
+.tinbox{
+  position:relative;flex:0 0 114px;height:154px;display:flex;align-items:center;justify-content:center;
 }
-.swatch img{width:100%;height:100%;object-fit:cover;display:block}
-.swatch .gloss{
-  position:absolute;inset:0;
-  background:linear-gradient(104deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.05) 26%, transparent 44%, rgba(0,0,0,.26) 100%);
+.tinbox::before{
+  content:'';position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);
+  width:126px;height:126px;border-radius:50%;
+  background:radial-gradient(circle, rgba(120,170,255,.34) 0%, rgba(150,90,255,.14) 46%, transparent 70%);
+  filter:blur(7px);
 }
+.tinbox img{
+  position:relative;max-width:100%;max-height:154px;object-fit:contain;display:block;
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.62));
+}
+.meta{flex:1 1 auto;min-width:0;padding-top:2px}
 .code{
-  position:absolute;left:11px;bottom:9px;
-  font-family:'BarlowC';font-weight:800;font-size:16px;letter-spacing:.10em;
-  color:#EAF2FF;background:rgba(6,11,22,.84);
-  border:1px solid rgba(150,190,255,.34);border-radius:5px;padding:3px 8px 2px;
+  display:inline-block;
+  font-family:'BarlowC';font-weight:800;font-size:15.5px;letter-spacing:.10em;
+  color:#EAF2FF;background:rgba(6,11,22,.72);
+  border:1px solid rgba(150,190,255,.34);border-radius:5px;padding:2px 7px 1px;
 }
 .cat{
-  position:absolute;right:11px;bottom:9px;
-  font-family:'BarlowC';font-weight:700;font-size:12.5px;letter-spacing:.15em;
+  display:inline-block;margin-left:5px;
+  font-family:'BarlowC';font-weight:700;font-size:12px;letter-spacing:.14em;
   text-transform:uppercase;color:#0A1020;background:rgba(224,236,255,.90);
-  border-radius:4px;padding:3px 7px 2px;
+  border-radius:4px;padding:3px 6px 2px;vertical-align:2px;
 }
-.body{padding:12px 15px 0}
 .pname{
-  font-family:'BarlowC';font-weight:700;font-size:26px;line-height:1.03;
+  font-family:'BarlowC';font-weight:700;font-size:25px;line-height:1.02;
   color:#FFFFFF;text-transform:uppercase;letter-spacing:.004em;
-  min-height:30px;
+  margin-top:8px;min-height:52px;
 }
-.priceline{display:flex;align-items:baseline;gap:8px;margin-top:9px}
+.priceline{display:flex;align-items:baseline;gap:6px;margin-top:2px}
 .price{
-  font-family:'BarlowC';font-weight:800;font-size:38px;line-height:1;
+  font-family:'BarlowC';font-weight:800;font-size:36px;line-height:1;
   background:linear-gradient(96deg,#67C4FF,#A98BFF);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.psize{font-family:'BarlowC';font-weight:700;font-size:17px;letter-spacing:.11em;color:#8FA9CC;text-transform:uppercase}
-.alt{margin-top:5px;font-size:15.5px;font-weight:600;color:#7B93B4}
+.psize{font-family:'BarlowC';font-weight:700;font-size:15.5px;letter-spacing:.10em;color:#8FA9CC;text-transform:uppercase}
+.alt{margin-top:4px;font-size:14.5px;font-weight:600;color:#7B93B4;line-height:1.25}
 .alt b{color:#B9CEE8;font-weight:700}
 
 /* ── footer ─────────────────────────────────────────────── */
@@ -186,10 +183,9 @@ h1 span{
     <h1>Workshop<span>Staples</span></h1>
     <div class="sub"><b>Clear, hardener, primer and three core toners</b><br>— the six lines our body shops re-order every month.</div>
 
-    <div class="tinwrap">
-      <div class="tinglow"></div>
-      <img id="tin" src="__TIN__" alt="DIYE Professional tin">
-      <div class="tinbadge">DIYE Professional</div>
+    <div class="ranges">
+      <span class="rchip">DIYE Professional</span>
+      <span class="rchip alt2">AutoPlus range also in stock</span>
     </div>
   </div>
 
@@ -212,106 +208,40 @@ h1 span{
 // ── The six workshop staples. Every code, name, size and price below is taken
 //    verbatim from the live catalogue (server/public/index.html PRODUCTS_CATALOGUE).
 const PRODUCTS = [
-  { code:'A509', name:'Clearcoat',        cat:'Clear',    accent:'#5FC3FF',
-    size:'1LT', price:'99.75',  alt:'5LT R456.00',
-    tile:'linear-gradient(112deg,#0E1C33 0%,#2E5C93 26%,#CFE6FF 47%,#4E85C6 62%,#101F38 100%)' },
+  { code:'A509', name:'Clearcoat',     cat:'Clear',     accent:'#5FC3FF',
+    size:'1LT', price:'99.75',  alt:'5LT R456.00',   tin:'__TIN_A509__' },
 
-  { code:'A510', name:'Fast Hardener',    cat:'Activator',accent:'#A98BFF',
-    size:'1LT', price:'138.00', alt:'2.5LT R335.00',
-    tile:'linear-gradient(112deg,#1A1430 0%,#4A3C86 28%,#E4DAFF 48%,#6A55B8 64%,#181228 100%)' },
+  { code:'A510', name:'Fast Hardener', cat:'Activator', accent:'#A98BFF',
+    size:'1LT', price:'138.00', alt:'2.5LT R335.00', tin:'__TIN_A510__' },
 
-  { code:'A009', name:'2K HS Primer',     cat:'4:1',      accent:'#9FB4CE',
-    size:'1LT', price:'105.00', alt:'4LT R400.00',
-    tile:'linear-gradient(112deg,#2B3340 0%,#5C6675 30%,#AFB9C7 50%,#6B7583 68%,#2A323E 100%)' },
+  { code:'A009', name:'2K HS Primer',  cat:'4:1',       accent:'#9FB4CE',
+    size:'1LT', price:'105.00', alt:'4LT R400.00',   tin:'__TIN_A009__' },
 
-  { code:'C100', name:'Pure White',       cat:'1K Base',  accent:'#F2F6FC',
-    size:'1LT', price:'175.00', alt:'4LT R650.00',
-    tile:'linear-gradient(112deg,#C6D2E2 0%,#EDF3FA 24%,#FFFFFF 47%,#DCE5F0 66%,#B8C6D8 100%)' },
+  { code:'C100', name:'Pure White',    cat:'1K Base',   accent:'#F2F6FC',
+    size:'1LT', price:'175.00', alt:'4LT R650.00',   tin:'__TIN_C100__' },
 
-  { code:'C102', name:'Extra Black',      cat:'1K Base',  accent:'#6E7E94',
-    size:'4LT', price:'620.00', alt:null,
-    tile:'linear-gradient(112deg,#05070B 0%,#161C26 26%,#3A4453 47%,#12171F 66%,#04060A 100%)' },
+  { code:'C102', name:'Extra Black',   cat:'1K Base',   accent:'#6E7E94',
+    size:'4LT', price:'620.00', alt:null,            tin:'__TIN_C102__' },
 
-  { code:'C131', name:'Fine Silver',      cat:'1K Silver',accent:'#C8D6E8',
-    size:'1LT', price:'550.00', alt:null,
-    tile:'linear-gradient(112deg,#6E7A8B 0%,#A9B6C6 22%,#E8EEF6 46%,#95A3B5 64%,#5F6B7B 100%)' },
+  { code:'C131', name:'Fine Silver',   cat:'1K Silver', accent:'#C8D6E8',
+    size:'1LT', price:'550.00', alt:null,            tin:'__TIN_C131__' },
 ];
 
 document.getElementById('grid').innerHTML = PRODUCTS.map(p => `
   <div class="card">
     <span class="accent" style="background:linear-gradient(90deg,${p.accent},rgba(255,255,255,0))"></span>
-    <div class="swatch">
-      ${p.swatch ? `<img src="${p.swatch}" alt="">`
-                 : `<div style="width:100%;height:100%;background:${p.tile}"></div>`}
-      <div class="gloss"></div>
-      <span class="code">${p.code}</span>
-      <span class="cat">${p.cat}</span>
-    </div>
-    <div class="body">
-      <div class="pname">${p.name}</div>
-      <div class="priceline">
-        <span class="price">R${p.price}</span>
-        <span class="psize">/ ${p.size}</span>
+    <div class="inner">
+      <div class="tinbox"><img src="${p.tin}" alt="${p.code} ${p.name}"></div>
+      <div class="meta">
+        <div><span class="code">${p.code}</span><span class="cat">${p.cat}</span></div>
+        <div class="pname">${p.name}</div>
+        <div class="priceline">
+          <span class="price">R${p.price}</span>
+          <span class="psize">/ ${p.size}</span>
+        </div>
+        <div class="alt">${p.alt ? `also <b>${p.alt}</b>` : `single size`}</div>
       </div>
-      <div class="alt">${p.alt ? `also <b>${p.alt}</b>` : `single size`}</div>
     </div>
   </div>`).join('');
 
-// ── Knock the white studio background out of the real tin photograph.
-//    Flood-fills inward from the border over near-white pixels only, so the
-//    white QC-PASSED label on the tin face is preserved (a plain global
-//    threshold would punch a hole straight through it). The resulting mask is
-//    feathered by one pass so the tin edge does not alias against the dark art.
-window.__tinReady = new Promise(resolve => {
-  const img = document.getElementById('tin');
-  const run = () => {
-    const w = img.naturalWidth, h = img.naturalHeight;
-    const cv = document.createElement('canvas');
-    cv.width = w; cv.height = h;
-    const ctx = cv.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(img, 0, 0);
-    const im = ctx.getImageData(0, 0, w, h), d = im.data;
-
-    const NEAR = 238;                       // >= this on every channel reads as studio white
-    const bg = new Uint8Array(w * h);
-    const stack = [];
-    const push = (x, y) => { if (x >= 0 && y >= 0 && x < w && y < h) stack.push(y * w + x); };
-    for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
-    for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
-
-    while (stack.length) {
-      const i = stack.pop();
-      if (bg[i]) continue;
-      const o = i * 4;
-      if (d[o] < NEAR || d[o + 1] < NEAR || d[o + 2] < NEAR) continue;
-      bg[i] = 1;
-      const x = i % w, y = (i / w) | 0;
-      push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1);
-    }
-
-    // Feather: a background pixel touching the subject keeps partial alpha, and
-    // a subject pixel touching background is pulled down slightly.
-    const alpha = new Float32Array(w * h);
-    for (let i = 0; i < w * h; i++) alpha[i] = bg[i] ? 0 : 255;
-    const soft = new Float32Array(w * h);
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        const i = y * w + x;
-        let s = 0, n = 0;
-        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-          const nx = x + dx, ny = y + dy;
-          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
-          s += alpha[ny * w + nx]; n++;
-        }
-        soft[i] = s / n;
-      }
-    }
-    for (let i = 0; i < w * h; i++) d[i * 4 + 3] = Math.round(bg[i] ? soft[i] * 0.6 : soft[i]);
-
-    ctx.putImageData(im, 0, 0);
-    img.src = cv.toDataURL('image/png');
-    img.onload = () => resolve(true);
-  };
-  if (img.complete && img.naturalWidth) run(); else img.onload = run;
-});
 </script>
